@@ -1,0 +1,39 @@
+<ng-container *ngIf="posts && posts.length > 0">
+  <h4 class="mb-3 border-bottom pb-2">Publicaciones</h4>
+  <div class="card mb-4 shadow-sm border-0" *ngFor="let post of posts">
+    <div class="card-body">
+      <h5 class="card-title text-primary">{{ post.title }}</h5>
+      <p class="card-text">{{ post.body }}</p>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-3 text-muted">
+          <span title="Likes"><i class="bi bi-hand-thumbs-up-fill text-success"></i> {{ post.reactions.likes || 0 }}</span>
+          <span title="Dislikes"><i class="bi bi-hand-thumbs-down-fill text-danger"></i> {{ post.reactions.dislikes || 0 }}</span>
+        </div>
+      </div>
+      
+      <!-- Tags -->
+      <div class="mb-3" *ngIf="post.tags && post.tags.length > 0">
+        <span class="badge bg-secondary me-1" *ngFor="let tag of post.tags">#{{ tag }}</span>
+      </div>
+
+      <!-- Comentarios -->
+      <div class="bg-light p-3 rounded">
+        <h6 class="mb-3 text-secondary"><i class="bi bi-chat-left-text me-2"></i>Comentarios ({{ post.comments?.length || 0 }})</h6>
+        <div *ngIf="post.comments && post.comments.length > 0; else noComments">
+          <div class="mb-2 pb-2 border-bottom" *ngFor="let comment of post.comments">
+            <p class="mb-1 fw-bold text-dark"><i class="bi bi-person-circle me-1"></i> {{ comment.user.fullName || comment.user.username }}</p>
+            <p class="mb-0 text-muted ms-3" style="font-size: 0.9em;">"{{ comment.body }}"</p>
+          </div>
+        </div>
+        <ng-template #noComments>
+          <p class="text-muted fst-italic mb-0" style="font-size: 0.9em;">No hay comentarios todavía.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</ng-container>
+<ng-container *ngIf="posts && posts.length === 0">
+  <div class="alert alert-info border-0 shadow-sm">
+    <i class="bi bi-info-circle me-2"></i> El usuario no ha publicado nada todavía.
+  </div>
+</ng-container>

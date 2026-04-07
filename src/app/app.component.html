@@ -1,0 +1,49 @@
+<div class="container py-5">
+  <!-- Header -->
+  <header class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary"><i class="bi bi-people-fill me-2"></i> {{ title }}</h1>
+    <p class="lead text-secondary">Busca un perfil en nuestra base de datos</p>
+    <a href="https://dummyjson.com/users" target="_blank">Ir a la API</a>
+  </header>
+
+  <!-- Buscador (Sección 1) -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <form (ngSubmit)="buscarUsuario()">
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white border-end-0 text-primary">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control border-start-0 ps-0" placeholder="Ingresa el username (ej. emilys)"
+                name="username" [(ngModel)]="usernameInput" [disabled]="isLoading">
+              <button class="btn btn-primary px-4" type="submit" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Buscar</span>
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                  aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Mensaje de Error -->
+          <div class="alert alert-danger mt-3 mb-0" role="alert" *ngIf="errorMessage">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorMessage }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultados (Sección 2 y 3) -->
+  <div class="row" *ngIf="user">
+    <div class="col-lg-4 mb-4">
+      <app-user-profile [user]="user"></app-user-profile>
+    </div>
+
+    <div class="col-lg-8">
+      <app-user-posts [posts]="posts"></app-user-posts>
+    </div>
+  </div>
+
+</div>
